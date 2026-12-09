@@ -365,3 +365,18 @@ a { color: var(--gold-text); }
 
 /* ---- 말풍선 배율 강제 적용 (theme.js·인라인 스타일이 --k/--pk를 바꿔도 이 값이 이겨요) ---- */
 #msgs, .msgs, .msgs .row, .bubble { --k: 1 !important; --pk: 0.6 !important; }
+
+/* ---- 말풍선 글자 위치 미세 보정 (스크린샷 실측: 글자가 윤곽선 기준 오른쪽 2px·아래 3px로 치우쳐 있었어요) ----
+   박스 크기는 그대로 두고 안쪽 여백만 옮겨서 글자를 윤곽선 한가운데로 맞춰요. 값은 em이라 글자 크기를 바꿔도 같이 따라가요. */
+.row.ai .bubble {
+  padding-top:    calc(var(--pk) * 0.625em  - 0.1875em) !important;
+  padding-right:  calc(var(--pk) * 0.8125em + 0.125em)  !important;
+  padding-bottom: calc(var(--pk) * 1.4375em + 0.1875em) !important;
+  padding-left:   calc(var(--k)  * 2.4375em - 0.125em)  !important;
+}
+.row.me .bubble {
+  padding-top:    calc(var(--pk) * 0.6875em - 0.1875em) !important;
+  padding-right:  calc(var(--k)  * 2.5em    - 0.125em)  !important;
+  padding-bottom: calc(var(--pk) * 1.3125em + 0.1875em) !important;
+  padding-left:   calc(var(--pk) * 0.8125em + 0.125em)  !important;
+}
