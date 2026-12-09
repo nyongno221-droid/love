@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="표유리">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>표유리</title>
+</head>
+<body>
+<div id="root">
+
+  <!-- 설치 마법사 -->
+  <section id="wizard" class="page" hidden>
+    <div class="wiz-card">
+      <h1>처음 오셨네요</h1>
+      <p class="muted">이 기기를 저장소에 연결해요. 아래 순서대로 하나씩.</p>
+
+      <div id="wiz-step1">
+        <h2>① GitHub 토큰</h2>
+        <p class="muted small">GitHub → 프로필 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b>.
+          이 저장소 하나만 고르고, Contents와 Actions를 <b>Read and write</b>로.</p>
+        <input id="wiz-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+        <button id="wiz-token-ok" class="btn primary">확인하고 계속</button>
+      </div>
+
+      <div id="wiz-step2" hidden>
+        <h2>② 열쇠</h2>
+        <div id="wiz-new" hidden>
+          <p class="muted small">대화를 잠그는 열쇠를 새로 만들어요. 아래 버튼을 누르면 한 번만 보여 줘요.</p>
+          <button id="wiz-newkey" class="btn primary">새 열쇠 만들기</button>
+          <div id="wiz-keybox" hidden>
+            <div class="keybig" id="wiz-keytext"></div>
+            <button id="wiz-copy" class="btn">복사</button>
+            <p class="warn small">① 이 열쇠를 저장소 <b>Settings → Secrets and variables → Actions → New repository secret</b>에
+              이름 <code>VAULT_KEY</code>로 넣으세요.<br>② 메모장 등에 따로 보관하세요. <b>잃어버리면 대화를 못 엽니다.</b></p>
+            <button id="wiz-keydone" class="btn primary">저장했어요</button>
+          </div>
+        </div>
+        <div id="wiz-paste" hidden>
+          <p class="muted small">이미 저장소에 설정이 있어요. 처음 만든 열쇠를 붙여 넣어 주세요.</p>
+          <input id="wiz-keyin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="열쇠">
+          <button id="wiz-keyok" class="btn primary">확인</button>
+        </div>
+      </div>
+      <p id="wiz-msg" class="err small" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- 본 화면 -->
+  <div id="app" hidden>
+
+    <section id="view-chat" class="page view">
+      <header class="bar">
+        <div class="who">
+          <div id="avatar" class="avatar"></div>
+          <div id="ai-name" class="name"></div>
+        </div>
+        <div class="tools">
+          <button id="b-search" class="icon" aria-label="검색">🔍</button>
+          <button id="b-fav" class="icon" aria-label="하트 모아 보기">♡</button>
+          <button id="b-refresh" class="icon" aria-label="새로 고침">↻</button>
+        </div>
+      </header>
+      <main id="msgs" class="msgs"></main>
+      <div id="attach" class="attach" hidden><img id="attach-img" alt=""><button id="attach-x" class="icon" aria-label="사진 빼기">✕</button></div>
+      <footer class="inputbar">
+        <button id="b-plus" class="icon plus" aria-label="사진">＋</button>
+        <textarea id="input" rows="1" placeholder="메시지 입력" enterkeyhint="enter"></textarea>
+        <button id="b-send" class="send" aria-label="보내기">↑</button>
+        <input id="file" type="file" accept="image/*" hidden>
+      </footer>
+    </section>
+
+    <section id="view-letter" class="page view" hidden>
+      <header class="bar"><div class="title">편지</div><div class="tools"><button id="l-refresh" class="icon" aria-label="새로 고침">↻</button></div></header>
+      <main id="letters" class="scroll">
+        <button id="l-today" class="btn primary wide">오늘 편지 받기</button>
+        <div id="l-list"></div>
+      </main>
+    </section>
+
+    <section id="view-settings" class="page view" hidden>
+      <header class="bar"><div class="title">설정</div></header>
+      <main id="settings" class="scroll"></main>
+      <div id="savebar" class="savebar" hidden>
+        <button id="s-reset" class="btn">되돌리기</button>
+        <button id="s-save" class="btn primary">저장</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button data-tab="chat" class="on"><span>💬</span>채팅</button>
+      <button data-tab="letter"><span>✉️</span>편지</button>
+      <button data-tab="settings"><span>⚙️</span>설정</button>
+    </nav>
+  </div>
+
+  <!-- 겹쳐 뜨는 것들 -->
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="viewer" class="viewer" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
