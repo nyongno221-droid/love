@@ -263,6 +263,9 @@ a { color: var(--gold-text); }
 .profile-edit .avatar { font-size: 0; }
 
 /* ---------- 말풍선 (9-slice) ---------- */
+/* --k: 말풍선 여백·테두리 배율. 1 = 원래 카톡 크기, 작을수록 글자에 딱 맞게 작아져요 (0.6~1 사이 추천) */
+#msgs, .msgs { --k: 0.62; }
+.bubble { width: fit-content; height: auto; min-height: 0; line-height: 1.4; }
 .bubble,
 .row.me .bubble,
 .row.ai .bubble {
@@ -274,36 +277,37 @@ a { color: var(--gold-text); }
 .bubble.first::before, .bubble.first::after { content: none; }
 
 /* 받은 말풍선: edgeinsets 10 39 23 13 (top,left,bottom,right) / cap 44px 17px */
-.row.ai .bubble { padding: 10px 13px 23px 39px; }
+.row.ai .bubble { padding: calc(10px * var(--k)) calc(13px * var(--k)) calc(23px * var(--k)) calc(39px * var(--k)); }
 .row.ai .bubble::before,
 .row.ai .bubble.first::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: -7px -4px -8px -5px;
-  width: auto; height: auto; top: -7px; left: -5px; right: -4px; bottom: -8px;
+  width: auto; height: auto;
+  top: calc(-7px * var(--k)); left: calc(-5px * var(--k)); right: calc(-4px * var(--k)); bottom: calc(-8px * var(--k));
   border-style: solid; border-radius: 0; background: none;
-  border-width: 17px 17px 31px 44px;
-  border-image: url("theme/chatroomBubbleReceive02@3x.png") 51 51 93 132 fill / 17px 17px 31px 44px stretch;
+  border-width: calc(17px * var(--k)) calc(17px * var(--k)) calc(31px * var(--k)) calc(44px * var(--k));
+  border-image: url("theme/chatroomBubbleReceive02@3x.png") 51 51 93 132 fill / calc(17px * var(--k)) calc(17px * var(--k)) calc(31px * var(--k)) calc(44px * var(--k)) stretch;
 }
 .row.ai .bubble.first::before {
   border-image-source: url("theme/chatroomBubbleReceive01@3x.png");
 }
 
 /* 보낸 말풍선: edgeinsets 11 13 21 40 / cap 18px 17px */
-.row.me .bubble { padding: 11px 40px 21px 13px; }
+.row.me .bubble { padding: calc(11px * var(--k)) calc(40px * var(--k)) calc(21px * var(--k)) calc(13px * var(--k)); }
 .row.me .bubble::before,
 .row.me .bubble.first::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  width: auto; height: auto; top: -6px; left: -5px; right: -3px; bottom: -8px;
+  width: auto; height: auto;
+  top: calc(-6px * var(--k)); left: calc(-5px * var(--k)); right: calc(-3px * var(--k)); bottom: calc(-8px * var(--k));
   border-style: solid; border-radius: 0; background: none;
-  border-width: 17px 43px 29px 18px;
-  border-image: url("theme/chatroomBubbleSend02@3x.png") 51 129 87 54 fill / 17px 43px 29px 18px stretch;
+  border-width: calc(17px * var(--k)) calc(43px * var(--k)) calc(29px * var(--k)) calc(18px * var(--k));
+  border-image: url("theme/chatroomBubbleSend02@3x.png") 51 129 87 54 fill / calc(17px * var(--k)) calc(43px * var(--k)) calc(29px * var(--k)) calc(18px * var(--k)) stretch;
 }
 .row.me .bubble.first::before {
   border-image-source: url("theme/chatroomBubbleSend01@3x.png");
 }
 
 /* 입력 중 표시 */
-.typing .bubble { min-height: 26px; align-items: center; }
+.typing .bubble { min-height: 0; align-items: center; }
 .typing i { background: #5e3b32; }
 
 /* 말풍선 찾아가기 표시: 직사각 그림자 대신 모양을 따라 */
