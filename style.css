@@ -263,10 +263,11 @@ a { color: var(--gold-text); }
 .profile-edit .avatar { font-size: 0; }
 
 /* ---------- 말풍선 (9-slice) ---------- */
-/* --k: 말풍선 여백·테두리 배율. 1 = 원래 카톡 크기, 작을수록 글자에 딱 맞게 작아져요 (0.6~1 사이 추천) */
+/* 말풍선 여백·테두리는 글자 크기(em)에 비례해요. 설정의 글자 크기 슬라이더를 움직이면 말풍선도 같이 커지고 작아져요.
+   --k: 테두리 배율. 1 = 원래 카톡 크기, 작을수록 작아져요 (0.5~1 사이 추천) */
 /* --pk: 글자와 테두리 사이 여백 배율 (--k보다 작으면 더 빡빡하게 붙어요) */
 #msgs, .msgs { --k: 0.5; --pk: 0.36; }
-.bubble { width: fit-content; height: auto; min-height: 0; line-height: 1.35; font-size: 15px; }
+.bubble { width: fit-content; height: auto; min-height: 0; line-height: 1.35; }
 .bubble,
 .row.me .bubble,
 .row.ai .bubble {
@@ -278,30 +279,30 @@ a { color: var(--gold-text); }
 .bubble.first::before, .bubble.first::after { content: none; }
 
 /* 받은 말풍선: edgeinsets 10 39 23 13 (top,left,bottom,right) / cap 44px 17px */
-.row.ai .bubble { padding: calc(10px * var(--pk)) calc(13px * var(--pk)) calc(23px * var(--pk)) calc(39px * var(--k)); }
+.row.ai .bubble { padding: calc(var(--pk) * 0.625em) calc(var(--pk) * 0.8125em) calc(var(--pk) * 1.4375em) calc(var(--k) * 2.4375em); }
 .row.ai .bubble::before,
 .row.ai .bubble.first::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   width: auto; height: auto;
-  top: calc(-7px * var(--k)); left: calc(-5px * var(--k)); right: calc(-4px * var(--k)); bottom: calc(-8px * var(--k));
+  top: calc(var(--k) * -0.4375em); left: calc(var(--k) * -0.3125em); right: calc(var(--k) * -0.25em); bottom: calc(var(--k) * -0.5em);
   border-style: solid; border-radius: 0; background: none;
-  border-width: calc(17px * var(--k)) calc(17px * var(--k)) calc(31px * var(--k)) calc(44px * var(--k));
-  border-image: url("theme/chatroomBubbleReceive02@3x.png") 51 51 93 132 fill / calc(17px * var(--k)) calc(17px * var(--k)) calc(31px * var(--k)) calc(44px * var(--k)) stretch;
+  border-width: calc(var(--k) * 1.0625em) calc(var(--k) * 1.0625em) calc(var(--k) * 1.9375em) calc(var(--k) * 2.75em);
+  border-image: url("theme/chatroomBubbleReceive02@3x.png") 51 51 93 132 fill / calc(var(--k) * 1.0625em) calc(var(--k) * 1.0625em) calc(var(--k) * 1.9375em) calc(var(--k) * 2.75em) stretch;
 }
 .row.ai .bubble.first::before {
   border-image-source: url("theme/chatroomBubbleReceive01@3x.png");
 }
 
 /* 보낸 말풍선: edgeinsets 11 13 21 40 / cap 18px 17px */
-.row.me .bubble { padding: calc(11px * var(--pk)) calc(40px * var(--k)) calc(21px * var(--pk)) calc(13px * var(--pk)); }
+.row.me .bubble { padding: calc(var(--pk) * 0.6875em) calc(var(--k) * 2.5em) calc(var(--pk) * 1.3125em) calc(var(--pk) * 0.8125em); }
 .row.me .bubble::before,
 .row.me .bubble.first::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   width: auto; height: auto;
-  top: calc(-6px * var(--k)); left: calc(-5px * var(--k)); right: calc(-3px * var(--k)); bottom: calc(-8px * var(--k));
+  top: calc(var(--k) * -0.375em); left: calc(var(--k) * -0.3125em); right: calc(var(--k) * -0.1875em); bottom: calc(var(--k) * -0.5em);
   border-style: solid; border-radius: 0; background: none;
-  border-width: calc(17px * var(--k)) calc(43px * var(--k)) calc(29px * var(--k)) calc(18px * var(--k));
-  border-image: url("theme/chatroomBubbleSend02@3x.png") 51 129 87 54 fill / calc(17px * var(--k)) calc(43px * var(--k)) calc(29px * var(--k)) calc(18px * var(--k)) stretch;
+  border-width: calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em);
+  border-image: url("theme/chatroomBubbleSend02@3x.png") 51 129 87 54 fill / calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em) stretch;
 }
 .row.me .bubble.first::before {
   border-image-source: url("theme/chatroomBubbleSend01@3x.png");
@@ -346,3 +347,18 @@ a { color: var(--gold-text); }
 /* 겹쳐 뜨는 화면 */
 .overlay.full { background: var(--bg) url("theme/mainBgImage@3x.png") center top / cover no-repeat; }
 .btn.primary, .send { color: #ffffff; }
+
+/* ---- 말풍선 크기 최종 적용 (다른 규칙·theme.js가 덮어써도 이기도록 !important) ---- */
+.row.ai .bubble { padding: calc(var(--pk) * 0.625em) calc(var(--pk) * 0.8125em) calc(var(--pk) * 1.4375em) calc(var(--k) * 2.4375em) !important; }
+.row.me .bubble { padding: calc(var(--pk) * 0.6875em) calc(var(--k) * 2.5em) calc(var(--pk) * 1.3125em) calc(var(--pk) * 0.8125em) !important; }
+.bubble { width: fit-content !important; height: auto !important; min-height: 0 !important; line-height: 1.35 !important; }
+.row.ai .bubble::before, .row.ai .bubble.first::before {
+  top: calc(var(--k) * -0.4375em) !important; left: calc(var(--k) * -0.3125em) !important; right: calc(var(--k) * -0.25em) !important; bottom: calc(var(--k) * -0.5em) !important;
+  border-width: calc(var(--k) * 1.0625em) calc(var(--k) * 1.0625em) calc(var(--k) * 1.9375em) calc(var(--k) * 2.75em) !important;
+  border-image-width: calc(var(--k) * 1.0625em) calc(var(--k) * 1.0625em) calc(var(--k) * 1.9375em) calc(var(--k) * 2.75em) !important;
+}
+.row.me .bubble::before, .row.me .bubble.first::before {
+  top: calc(var(--k) * -0.375em) !important; left: calc(var(--k) * -0.3125em) !important; right: calc(var(--k) * -0.1875em) !important; bottom: calc(var(--k) * -0.5em) !important;
+  border-width: calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em) !important;
+  border-image-width: calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em) !important;
+}
