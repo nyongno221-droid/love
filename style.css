@@ -362,3 +362,6 @@ a { color: var(--gold-text); }
   border-width: calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em) !important;
   border-image-width: calc(var(--k) * 1.0625em) calc(var(--k) * 2.6875em) calc(var(--k) * 1.8125em) calc(var(--k) * 1.125em) !important;
 }
+
+/* ---- 말풍선 배율 강제 적용 (theme.js·인라인 스타일이 --k/--pk를 바꿔도 이 값이 이겨요) ---- */
+#msgs, .msgs, .msgs .row, .bubble { --k: 0.6 !important; --pk: 0.6 !important; }
