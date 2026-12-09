@@ -266,7 +266,7 @@ a { color: var(--gold-text); }
 /* 말풍선 여백·테두리는 글자 크기(em)에 비례해요. 설정의 글자 크기 슬라이더를 움직이면 말풍선도 같이 커지고 작아져요.
    --k: 테두리 배율. 1 = 원래 카톡 크기, 작을수록 작아져요 (0.5~1 사이 추천) */
 /* --pk: 글자와 테두리 사이 여백 배율 (--k보다 작으면 더 빡빡하게 붙어요) */
-#msgs, .msgs { --k: 0.9; --pk: 0.9; }
+#msgs, .msgs { --k: 0.75; --pk: 0.75; }
 .bubble { width: fit-content; height: auto; min-height: 0; line-height: 1.35; }
 .bubble,
 .row.me .bubble,
